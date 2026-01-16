@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>時裝強化</title>
+  <link rel="stylesheet" href="./shared.css">
+  <style>
+    /* Page-only polish (won't affect other pages) */
+    .section{
+      margin-top:14px;
+      padding:14px;
+      border-radius:18px;
+      background:rgba(255,255,255,.88);
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow: var(--shadow2);
+    }
+    .section h3{
+      margin:0 0 10px;
+      font-size:15px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .section p{ margin:6px 0; line-height:1.85; }
+    .section ul{ margin:6px 0 0; padding-left:18px; line-height:1.9; }
+    .grid-2{
+      display:grid; gap:12px;
+      grid-template-columns: 1fr 1fr;
+      margin-top:12px;
+    }
+    @media (max-width: 980px){ .grid-2{ grid-template-columns:1fr; } }
+
+    .note{
+      margin-top:10px;
+      padding:12px;
+      border-radius:16px;
+      background: rgba(255, 240, 200, .75);
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+      font-size:13px;
+      line-height:1.8;
+    }
+    .steps{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap:12px;
+      margin-top:10px;
+    }
+    .step{
+      padding:12px;
+      border-radius:16px;
+      background: rgba(255,255,255,.92);
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow: var(--shadow2);
+    }
+    .step b{ display:block; margin-bottom:6px; }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:7px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.9);
+      border:1px solid rgba(0,0,0,.08);
+      font-size:12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.85);
+    }
+    .img-card{
+      margin-top:10px;
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(0,0,0,.08);
+      background: rgba(255,255,255,.92);
+      box-shadow: var(--shadow2);
+    }
+    .img-card img{
+      width:100%;
+      display:block;
+      height:auto;
+    }
+    .img-cap{
+      padding:10px 12px;
+      font-size:12px;
+      color: var(--muted);
+      border-top:1px solid rgba(0,0,0,.06);
+      background: rgba(255,255,255,.75);
+      line-height:1.7;
+    }
+    code.k{
+      padding:2px 6px;
+      border-radius:8px;
+      background: rgba(0,0,0,.06);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <h1>時裝強化</h1>
+        <p>玩法、規則、材料、晉級機率與素質表</p>
+      </div>
+      <a class="btn" href="./index.html">🏠 回到首頁</a>
+    </div>
+
+    <div class="card">
+      <div class="inner">
+        <div class="wood-title">👗 時裝強化系統</div>
+        <p class="sub"></p>
+
+        <!-- 玩法介紹 -->
+        <div class="section">
+          <h3>📌 玩法介紹</h3>
+          <ul>
+            <li><b>高級通用時裝：</b>網站購買【無法晉級、無法強化、無法分解】 <span class="badge">1000 愛疼點 / 4 件套</span></li>
+            <li><b>一體瑪可時裝：</b>網站商城免費獲取</li>
+            <li><b>EX 型克隆時裝：</b>藏寶閣潘切諾購買【可強化、可晉級、可分解】</li>
+          </ul>
+        </div>
+
+        <!-- 強化攻略 -->
+        <div class="section">
+          <h3>🧭 強化攻略</h3>
+          <p><b>規則：</b></p>
+          <ul>
+            <li><b>品級晉升：</b>時裝品級按 <b>EX → EX+ → EX++ → GX → GX+ → GX++</b> 依次提升。</li>
+            <li><b>晉級機會：</b>只有當強化等級達到 <b>+6 以上</b> 時，每次強化才有機率晉級提升品級。</li>
+          </ul>
+
+          <div class="note">
+            ※ 建議：當你要衝 <b>+7 以上</b>，請優先準備 <b>防備的布料</b>，避免失敗造成等級下降。
+          </div>
+        </div>
+
+        <!-- 操作流程 -->
+        <div class="section">
+          <h3>🛠️ 操作流程</h3>
+
+          <div class="steps">
+            <div class="step">
+              <b>1｜所需道具</b>
+              <ul>
+                <li>EX 及以上品級時裝</li>
+                <li>主要材料：<b>伊索德的結晶</b></li>
+                <li>稀有輔助：(非必要)<b>防備的布料</b>（防止強化失敗後等級下降）</li>
+              </ul>
+            </div>
+
+            <div class="step">
+              <b>2｜強化時裝 NPC</b>
+              <p>前往獅子城功能區尋找 <b>【套裝管理員 布布】</b> 進行所有強化操作。</p>
+            </div>
+
+            <div class="step">
+              <b>3｜開始強化</b>
+              <p><b>初始期（+1 至 +6）：</b></p>
+              <ul>
+                <li>用 <b>伊索德的結晶</b> 直接強化到 +6</li>
+                <li>此階段主要提升基礎屬性，品級不會改變</li>
+              </ul>
+              <p style="margin-top:10px;"><b>躍升期（+7 及以上）：</b></p>
+              <ul>
+                <li>建議放入 <b>防備的布料</b>，以防強化失敗等級降低</li>
+                <li>使用 <b>伊索德的結晶</b> 進行強化</li>
+                <li>每次強化成功：等級提升 + 有機率品級晉升一級（例：EX+ → EX++）</li>
+                <li>重覆直到達成目標品級與強化等級</li>
+                <li><b>強化至 +12 成功則會 100% 晉升為下一品級</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 強化晉級機率表 -->
+        <div class="section">
+          <h3>🎲 強化晉級機率表</h3>
+          <div class="img-card">
+            <img src="./outfit_upgrade_rates.png" alt="時裝強化晉級機率表">
+            <div class="img-cap"></div>
+          </div>
+        </div>
+
+        <!-- 強化屬性提升 -->
+        <div class="section">
+          <h3>📈 強化屬性提升</h3>
+          <p><b>屬性計算：</b>總屬性 = 時裝基礎面板 + 當前等級的強化加成。</p>
+          <p>不是逐級累加，而是每級強化都提供一個固定的「當前等級」加成值。</p>
+
+          <div class="note">
+            <b>屬性計算示例</b><br/>
+            假設時裝 基礎攻擊 = <code class="k">100</code><br/>
+            強化 +1：攻擊 = <code class="k">100 + 14 = 114</code><br/>
+            強化 +2：攻擊 = <code class="k">100 + 28 = 128</code>（而不是 <code class="k">114 + 28 = 142</code>）<br/>
+            強化 +3：攻擊 = <code class="k">100 + 42 = 142</code>
+          </div>
+        </div>
+
+        <!-- 強化素質圖 -->
+        <div class="section">
+          <h3>🧾 強化素質圖</h3>
+          <div class="grid-2">
+            <div class="img-card">
+              <img src="./outfit_full_stats.png" alt="整件克隆時裝強化素質">
+              <div class="img-cap">整件克隆時裝強化素質。</div>
+            </div>
+
+            <div class="img-card">
+              <img src="./outfit_parts_stats.png" alt="散件克隆時裝強化素質">
+              <div class="img-cap">散件克隆時裝強化素質。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer">© 寶寶希望戀曲｜時裝強化</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

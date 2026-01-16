@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>防具品級系統｜寶寶希望戀曲</title>
+  <link rel="stylesheet" href="./shared.css">
+  <style>
+    .section{margin-top:16px;padding:16px;border-radius:18px;background:rgba(255,255,255,.88);border:1px solid rgba(0,0,0,.08);box-shadow: var(--shadow2);}
+    .section h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:10px;}
+    .section p, .section li{font-size:14px;line-height:1.85;}
+    .note{margin-top:10px;padding:12px;border-radius:14px;background:rgba(255,245,220,.9);border:1px solid rgba(0,0,0,.08);font-size:13px;}
+    .kpi-row{display:grid;grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));gap:10px;margin-top:10px;}
+    .kpi{border-radius:16px;padding:12px 12px;background:rgba(255,255,255,.92);border:1px solid rgba(0,0,0,.10);box-shadow: inset 0 1px 0 rgba(255,255,255,.8);}
+    .kpi b{display:block;font-size:13px;margin-bottom:4px;}
+    .kpi .mono{font-size:13px;color:var(--muted);}
+
+    .table-wrap{overflow:auto;border-radius:16px;border:1px solid rgba(0,0,0,.10);background:rgba(255,255,255,.95);box-shadow: inset 0 1px 0 rgba(255,255,255,.85);}
+    table.grade{border-collapse:separate;border-spacing:0;min-width: 860px;width:100%;font-size:13px;}
+    table.grade th, table.grade td{padding:10px 10px;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:top;white-space:nowrap;}
+    table.grade th{position:sticky;top:0;background:linear-gradient(180deg, rgba(255,239,200,.95), rgba(255,214,126,.75));border-bottom:1px solid rgba(0,0,0,.10);z-index:1;text-align:left;}
+    table.grade tr:last-child td{border-bottom:none;}
+    .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid rgba(0,0,0,.10);background:rgba(255,255,255,.88);box-shadow: inset 0 1px 0 rgba(255,255,255,.85);font-weight:700;}
+    .dot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.18);box-shadow: inset 0 1px 0 rgba(255,255,255,.65);flex:0 0 auto;}
+
+    .gallery{display:grid;grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));gap:10px;margin-top:12px;}
+    .shot{border-radius:16px;border:1px solid rgba(0,0,0,.10);background:rgba(255,255,255,.92);box-shadow: 0 12px 24px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.85);overflow:hidden;}
+    .shot img{width:100%;height:170px;object-fit:contain;display:block;cursor: zoom-in;background: rgba(0,0,0,.03);}
+    .shot .cap{padding:10px 12px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;}
+    .shot .cap b{color:var(--ink);}
+
+    .tier-shell{display:grid;grid-template-columns: 280px 1fr;gap:12px;margin-top:12px;}
+    .tier-rail{border-radius:18px;border:1px solid rgba(0,0,0,.10);background:rgba(255,255,255,.90);box-shadow: 0 12px 24px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.85);overflow:hidden;}
+    .tier-rail-head{padding:12px 14px;background:linear-gradient(180deg, rgba(255,239,200,.95), rgba(255,214,126,.65));border-bottom:1px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:900;}
+    .tier-rail-sub{padding:10px 14px;font-size:12px;color:rgba(70,55,20,.78);border-bottom:1px dashed rgba(0,0,0,.10);background: rgba(255,255,255,.65);}
+    .tier-btn{width:100%;text-align:left;border:none;background:transparent;cursor:pointer;padding:10px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(0,0,0,.06);transition: transform .08s ease, background .12s ease;}
+    .tier-btn:hover{background: rgba(255,255,255,.65);transform: translateX(2px);}
+    .tier-btn[aria-selected="true"]{background: linear-gradient(90deg, rgba(255,239,200,.85), rgba(255,255,255,0));}
+    .tier-badge{display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background: rgba(255,255,255,.88);font-weight:900;font-size:12px;min-width:52px;}
+    .tier-badge.big{font-size:13px;padding:7px 12px;min-width:auto;}
+    .tier-name{font-weight:900;letter-spacing:.3px;}
+
+    .tier-stage{border-radius:18px;border:1px solid rgba(0,0,0,.10);background:rgba(255,255,255,.90);box-shadow: 0 12px 24px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.85);overflow:hidden;min-height: 420px;}
+    .tier-hero{padding:12px 14px;background: linear-gradient(180deg, rgba(255,239,200,.95), rgba(255,214,126,.55));border-bottom:1px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+    .tier-hero-badge{display:flex;align-items:center;gap:10px;}
+    .tier-hero-name{font-weight:1000;font-size:16px;letter-spacing:.6px;}
+    .tier-hero-desc{font-size:12px;color:rgba(70,55,20,.78);margin-top:6px;}
+    .tier-hero-left{display:flex;flex-direction:column;gap:2px;}
+    .tier-hero-right{display:flex;gap:8px;align-items:center;}
+    .nav-btn{border:none;cursor:pointer;border-radius:12px;padding:10px 12px;background: rgba(255,255,255,.45);border:1px solid rgba(0,0,0,.10);box-shadow: inset 0 1px 0 rgba(255,255,255,.8);font-weight:800;}
+    .nav-btn:hover{background: rgba(255,255,255,.62);}
+
+    .piece-grid{padding:12px;display:grid;grid-template-columns: repeat(2, minmax(0, 1fr));gap:10px;}
+    .piece{border-radius:16px;border:1px solid rgba(0,0,0,.10);background: rgba(255,255,255,.92);box-shadow: 0 10px 18px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.85);overflow:hidden;}
+    .piece-top{padding:10px 12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;background: rgba(255,255,255,.65);border-bottom:1px solid rgba(0,0,0,.06);}
+    .piece-title{font-weight:1000;}
+    .piece-sub{font-size:12px;color:var(--muted);}
+    .piece-img{width:100%;height: 260px;object-fit: contain;display:block;cursor: zoom-in;background: rgba(0,0,0,.03);}
+
+    @media (max-width: 980px){.tier-shell{grid-template-columns: 1fr;}.piece-img{height: 300px;}}
+    @media (max-width: 620px){.piece-grid{grid-template-columns: 1fr;}.piece-img{height: 340px;}}
+
+    .lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.72);z-index:9999;padding:20px;}
+    .lightbox.open{display:flex;}
+    .lightbox figure{margin:0;max-width:min(1100px, 96vw);max-height:92vh;width:100%;}
+    .lightbox img{width:100%;max-height:80vh;object-fit:contain;border-radius:16px;border:1px solid rgba(255,255,255,.18);box-shadow: 0 30px 80px rgba(0,0,0,.45);background: rgba(0,0,0,.15);}
+    .lightbox .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;color:rgba(255,255,255,.88);font-size:13px;}
+    .lightbox button{border:none;border-radius:12px;padding:10px 12px;cursor:pointer;background:rgba(255,255,255,.14);color:rgba(255,255,255,.92);}
+    .lightbox button:hover{background:rgba(255,255,255,.20);}
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <h1>防具品級系統</h1>
+        <p>防具回收、品級調整與屬性提升｜寶寶希望戀曲</p>
+      </div>
+      <a class="btn" href="./index.html">🏠 回到首頁</a>
+    </div>
+
+    <div class="card">
+      <div class="inner">
+        <div class="wood-title">🛡️ 防具品級玩法</div>
+
+        <div class="section">
+          <h3>玩法重點</h3>
+          <ul>
+            <li>防具品級系統可以額外提升裝備屬性</li>
+            <li>防具分解可獲得品級調整箱</li>
+            <li>防具可使用發條</li>
+            <li>防具命中關聯 BOSS 迴避屬性</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h3>防具回收與等級調整</h3>
+          <div class="kpi-row">
+            <div class="kpi"><b>可回收防具</b><div class="mono">G / DG / XG 等級的可調式品級防具皆可回收</div></div>
+            <div class="kpi"><b>回收獎勵</b><div class="mono">回收成功後固定獲得【品級調整箱】</div></div>
+            <div class="kpi"><b>強化加成</b><div class="mono">回收時強化等級越高，分解成功幾率越高</div></div>
+            <div class="kpi"><b>調整箱用途</b><div class="mono">重新隨機調整一件防具的品級（基礎屬性高低範圍）</div></div>
+          </div>
+
+          <div class="note">
+            分解 NPC：<b>越過次元的修道士</b><br>
+            以下分解公式適合所有等級防具。
+          </div>
+
+          <div class="gallery">
+            <div class="shot">
+              <img src="./armor_disassemble_formula.png" alt="分解公式（說明附圖）" data-title="分解公式（說明附圖）">
+              <div class="cap"><b>分解公式</b><span>說明附圖</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>品級系統表</h3>
+          <div class="table-wrap">
+            <table class="grade">
+              <thead>
+                <tr><th>品級</th><th>品級名稱</th><th>升級路線</th><th>晉級機率</th><th>品級附加屬性</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="chip"><span class="dot" style="background:#4caf50"></span>綠色</span></td><td>【微光】</td><td>無 → 微光級</td><td>50%</td><td>攻擊加成 +48　魔法加成 +48　防禦加成 +48　移動加成 +3　增傷 +0%　減傷 +0%</td></tr>
+                <tr><td><span class="chip"><span class="dot" style="background:#3f7cff"></span>藍色</span></td><td>【靈息】</td><td>微光級 → 靈息級</td><td>40%</td><td>攻擊加成 +62　魔法加成 +62　防禦加成 +62　移動加成 +6　增傷 +0%　減傷 +0%</td></tr>
+                <tr><td><span class="chip"><span class="dot" style="background:#6fd0ff"></span>淺藍</span></td><td>【玄燼】</td><td>靈息級 → 玄燼級</td><td>30%</td><td>攻擊加成 +81　魔法加成 +81　防禦加成 +81　移動加成 +9　增傷 +1%　減傷 +0%</td></tr>
+                <tr><td><span class="chip"><span class="dot" style="background:#ff74c6"></span>粉色</span></td><td>【夜螢】</td><td>玄燼級 → 夜螢級</td><td>20%</td><td>攻擊加成 +105　魔法加成 +105　防禦加成 +105　移動加成 +12　增傷 +2%　減傷 +0%</td></tr>
+                <tr><td><span class="chip"><span class="dot" style="background:#a660ff"></span>紫色</span></td><td>【初曜】</td><td>夜螢級 → 初曜級</td><td>10%</td><td>攻擊加成 +137　魔法加成 +137　防禦加成 +137　移動加成 +15　增傷 +3%　減傷 +1%</td></tr>
+                <tr><td><span class="chip"><span class="dot" style="background:#5c2aa8"></span>深紫</span></td><td>【月祈】</td><td>初曜級 → 月祈級</td><td>10%</td><td>攻擊加成 +178　魔法加成 +178　防禦加成 +178　移動加成 +18　增傷 +4%　減傷 +1%</td></tr>
+                <tr><td><span class="chip"><span class="dot" style="background:#c63aa7"></span>紫紅</span></td><td>【流螢】</td><td>月祈級 → 流螢級</td><td>10%</td><td>攻擊加成 +231　魔法加成 +231　防禦加成 +231　移動加成 +21　增傷 +5%　減傷 +2%</td></tr>
+                <tr><td><span class="chip"><span class="dot" style="background:#ff4a7d"></span>桃紅</span></td><td>【星汐】</td><td>流螢級 → 星汐級</td><td>10%</td><td>攻擊加成 +301　魔法加成 +301　防禦加成 +301　移動加成 +24　增傷 +6%　減傷 +2%</td></tr>
+                <tr><td><span class="chip"><span class="dot" style="background:#ff9a2f"></span>橘色</span></td><td>【星露】</td><td>星汐級 → 星露級</td><td>10%</td><td>攻擊加成 +391　魔法加成 +391　防禦加成 +391　移動加成 +27　增傷 +7%　減傷 +3%</td></tr>
+                <tr><td><span class="chip"><span class="dot" style="background:#ff3b3b"></span>紅色</span></td><td>【星瀾】</td><td>星露級 → 星瀾級</td><td>10%</td><td>攻擊加成 +509　魔法加成 +509　防禦加成 +509　移動加成 +30　增傷 +8%　減傷 +4%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>裝備屬性｜強度階梯</h3>
+          <p style="margin:0 0 8px; color:var(--muted); font-size:13px;">
+            由弱到強：紅龍 → 龍之獄炎。點左側套裝即可切換（← → 鍵也可切換）。
+          </p>
+
+          <div class="tier-shell">
+            <aside class="tier-rail" role="tablist" aria-label="套裝強度階梯">
+              <div class="tier-rail-head">強度階梯</div>
+              <div class="tier-rail-sub">T1 最弱　→　T9 最強</div>
+              <button class="tier-btn" type="button" data-tier="0" aria-selected="true">
+          <span class="tier-badge">T1</span>
+          <span class="tier-name">紅龍</span>
+        </button>
+<button class="tier-btn" type="button" data-tier="1" aria-selected="false">
+          <span class="tier-badge">T2</span>
+          <span class="tier-name">青龍</span>
+        </button>
+<button class="tier-btn" type="button" data-tier="2" aria-selected="false">
+          <span class="tier-badge">T3</span>
+          <span class="tier-name">黑龍</span>
+        </button>
+<button class="tier-btn" type="button" data-tier="3" aria-selected="false">
+          <span class="tier-badge">T4</span>
+          <span class="tier-name">炙卡爾 / 坦柏特</span>
+        </button>
+<button class="tier-btn" type="button" data-tier="4" aria-selected="false">
+          <span class="tier-badge">T5</span>
+          <span class="tier-name">拉格艾爾</span>
+        </button>
+<button class="tier-btn" type="button" data-tier="5" aria-selected="false">
+          <span class="tier-badge">T6</span>
+          <span class="tier-name">艾希頓</span>
+        </button>
+<button class="tier-btn" type="button" data-tier="6" aria-selected="false">
+          <span class="tier-badge">T7</span>
+          <span class="tier-name">渾沌 & 純白</span>
+        </button>
+<button class="tier-btn" type="button" data-tier="7" aria-selected="false">
+          <span class="tier-badge">T8</span>
+          <span class="tier-name">真: 拉麥爾</span>
+        </button>
+<button class="tier-btn" type="button" data-tier="8" aria-selected="false">
+          <span class="tier-badge">T9</span>
+          <span class="tier-name">龍之獄炎</span>
+        </button>
+            </aside>
+
+            <main class="tier-stage">
+              
+        <section class="tier-panel" data-tier-panel="0" style="display:block">
+          <div class="tier-hero">
+            <div class="tier-hero-left">
+              <div class="tier-hero-badge">
+                <span class="tier-badge big">T1</span>
+                <span class="tier-hero-name">紅龍</span>
+              </div>
+              <div class="tier-hero-desc">點擊任一圖片可放大（說明附圖）。</div>
+            </div>
+            <div class="tier-hero-right">
+              <button class="nav-btn" type="button" data-nav="prev">← 上一套</button>
+              <button class="nav-btn" type="button" data-nav="next">下一套 →</button>
+            </div>
+          </div>
+
+          <div class="piece-grid">
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">頭</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./紅龍頭.png" alt="紅龍｜頭（說明附圖）" data-title="紅龍｜頭（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">上衣</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./紅龍上衣.png" alt="紅龍｜上衣（說明附圖）" data-title="紅龍｜上衣（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">下褲</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./紅龍下褲.png" alt="紅龍｜下褲（說明附圖）" data-title="紅龍｜下褲（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">鞋</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./紅龍鞋子.png" alt="紅龍｜鞋（說明附圖）" data-title="紅龍｜鞋（說明附圖）">
+            </div>
+            
+          </div>
+        </section>
+        
+
+        <section class="tier-panel" data-tier-panel="1" style="display:none">
+          <div class="tier-hero">
+            <div class="tier-hero-left">
+              <div class="tier-hero-badge">
+                <span class="tier-badge big">T2</span>
+                <span class="tier-hero-name">青龍</span>
+              </div>
+              <div class="tier-hero-desc">點擊任一圖片可放大（說明附圖）。</div>
+            </div>
+            <div class="tier-hero-right">
+              <button class="nav-btn" type="button" data-nav="prev">← 上一套</button>
+              <button class="nav-btn" type="button" data-nav="next">下一套 →</button>
+            </div>
+          </div>
+
+          <div class="piece-grid">
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">頭</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./青龍頭.png" alt="青龍｜頭（說明附圖）" data-title="青龍｜頭（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">上衣</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./青龍上衣.png" alt="青龍｜上衣（說明附圖）" data-title="青龍｜上衣（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">下褲</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./青龍下褲.png" alt="青龍｜下褲（說明附圖）" data-title="青龍｜下褲（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">鞋</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./青龍鞋.png" alt="青龍｜鞋（說明附圖）" data-title="青龍｜鞋（說明附圖）">
+            </div>
+            
+          </div>
+        </section>
+        
+
+        <section class="tier-panel" data-tier-panel="2" style="display:none">
+          <div class="tier-hero">
+            <div class="tier-hero-left">
+              <div class="tier-hero-badge">
+                <span class="tier-badge big">T3</span>
+                <span class="tier-hero-name">黑龍</span>
+              </div>
+              <div class="tier-hero-desc">點擊任一圖片可放大（說明附圖）。</div>
+            </div>
+            <div class="tier-hero-right">
+              <button class="nav-btn" type="button" data-nav="prev">← 上一套</button>
+              <button class="nav-btn" type="button" data-nav="next">下一套 →</button>
+            </div>
+          </div>
+
+          <div class="piece-grid">
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">頭</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./黑龍頭.png" alt="黑龍｜頭（說明附圖）" data-title="黑龍｜頭（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">上衣</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./黑龍上衣.png" alt="黑龍｜上衣（說明附圖）" data-title="黑龍｜上衣（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">下褲</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./黑龍下褲.png" alt="黑龍｜下褲（說明附圖）" data-title="黑龍｜下褲（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">鞋</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./黑龍鞋.png" alt="黑龍｜鞋（說明附圖）" data-title="黑龍｜鞋（說明附圖）">
+            </div>
+            
+          </div>
+        </section>
+        
+
+        <section class="tier-panel" data-tier-panel="3" style="display:none">
+          <div class="tier-hero">
+            <div class="tier-hero-left">
+              <div class="tier-hero-badge">
+                <span class="tier-badge big">T4</span>
+                <span class="tier-hero-name">炙卡爾 / 坦柏特</span>
+              </div>
+              <div class="tier-hero-desc">點擊任一圖片可放大（說明附圖）。</div>
+            </div>
+            <div class="tier-hero-right">
+              <button class="nav-btn" type="button" data-nav="prev">← 上一套</button>
+              <button class="nav-btn" type="button" data-nav="next">下一套 →</button>
+            </div>
+          </div>
+
+          <div class="piece-grid">
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">頭</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./炙卡爾坦柏特頭.png" alt="炙卡爾 / 坦柏特｜頭（說明附圖）" data-title="炙卡爾 / 坦柏特｜頭（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">上衣</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./炙卡爾坦柏特上衣.png" alt="炙卡爾 / 坦柏特｜上衣（說明附圖）" data-title="炙卡爾 / 坦柏特｜上衣（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">下褲</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./炙卡爾坦柏特下褲.png" alt="炙卡爾 / 坦柏特｜下褲（說明附圖）" data-title="炙卡爾 / 坦柏特｜下褲（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">鞋</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./炙卡爾坦柏特鞋.png" alt="炙卡爾 / 坦柏特｜鞋（說明附圖）" data-title="炙卡爾 / 坦柏特｜鞋（說明附圖）">
+            </div>
+            
+          </div>
+        </section>
+        
+
+        <section class="tier-panel" data-tier-panel="4" style="display:none">
+          <div class="tier-hero">
+            <div class="tier-hero-left">
+              <div class="tier-hero-badge">
+                <span class="tier-badge big">T5</span>
+                <span class="tier-hero-name">拉格艾爾</span>
+              </div>
+              <div class="tier-hero-desc">點擊任一圖片可放大（說明附圖）。</div>
+            </div>
+            <div class="tier-hero-right">
+              <button class="nav-btn" type="button" data-nav="prev">← 上一套</button>
+              <button class="nav-btn" type="button" data-nav="next">下一套 →</button>
+            </div>
+          </div>
+
+          <div class="piece-grid">
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">頭</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./拉格艾爾頭.png" alt="拉格艾爾｜頭（說明附圖）" data-title="拉格艾爾｜頭（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">上衣</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./拉格艾爾上衣.png" alt="拉格艾爾｜上衣（說明附圖）" data-title="拉格艾爾｜上衣（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">下褲</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./拉格艾爾下褲.png" alt="拉格艾爾｜下褲（說明附圖）" data-title="拉格艾爾｜下褲（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">鞋</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./拉格艾爾鞋.png" alt="拉格艾爾｜鞋（說明附圖）" data-title="拉格艾爾｜鞋（說明附圖）">
+            </div>
+            
+          </div>
+        </section>
+        
+
+        <section class="tier-panel" data-tier-panel="5" style="display:none">
+          <div class="tier-hero">
+            <div class="tier-hero-left">
+              <div class="tier-hero-badge">
+                <span class="tier-badge big">T6</span>
+                <span class="tier-hero-name">艾希頓</span>
+              </div>
+              <div class="tier-hero-desc">點擊任一圖片可放大（說明附圖）。</div>
+            </div>
+            <div class="tier-hero-right">
+              <button class="nav-btn" type="button" data-nav="prev">← 上一套</button>
+              <button class="nav-btn" type="button" data-nav="next">下一套 →</button>
+            </div>
+          </div>
+
+          <div class="piece-grid">
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">頭</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./艾希頓頭.png" alt="艾希頓｜頭（說明附圖）" data-title="艾希頓｜頭（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">上衣</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./艾希頓上衣.png" alt="艾希頓｜上衣（說明附圖）" data-title="艾希頓｜上衣（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">下褲</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./艾希頓下褲.png" alt="艾希頓｜下褲（說明附圖）" data-title="艾希頓｜下褲（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">鞋</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./艾希頓鞋.png" alt="艾希頓｜鞋（說明附圖）" data-title="艾希頓｜鞋（說明附圖）">
+            </div>
+            
+          </div>
+        </section>
+        
+
+        <section class="tier-panel" data-tier-panel="6" style="display:none">
+          <div class="tier-hero">
+            <div class="tier-hero-left">
+              <div class="tier-hero-badge">
+                <span class="tier-badge big">T7</span>
+                <span class="tier-hero-name">渾沌 & 純白</span>
+              </div>
+              <div class="tier-hero-desc">點擊任一圖片可放大（說明附圖）。</div>
+            </div>
+            <div class="tier-hero-right">
+              <button class="nav-btn" type="button" data-nav="prev">← 上一套</button>
+              <button class="nav-btn" type="button" data-nav="next">下一套 →</button>
+            </div>
+          </div>
+
+          <div class="piece-grid">
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">頭</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./渾沌&純白頭.png" alt="渾沌 & 純白｜頭（說明附圖）" data-title="渾沌 & 純白｜頭（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">上衣</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./渾沌&純白上衣.png" alt="渾沌 & 純白｜上衣（說明附圖）" data-title="渾沌 & 純白｜上衣（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">下褲</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./渾沌&純白下褲.png" alt="渾沌 & 純白｜下褲（說明附圖）" data-title="渾沌 & 純白｜下褲（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">鞋</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./渾沌&純白鞋子.png" alt="渾沌 & 純白｜鞋（說明附圖）" data-title="渾沌 & 純白｜鞋（說明附圖）">
+            </div>
+            
+          </div>
+        </section>
+        
+
+        <section class="tier-panel" data-tier-panel="7" style="display:none">
+          <div class="tier-hero">
+            <div class="tier-hero-left">
+              <div class="tier-hero-badge">
+                <span class="tier-badge big">T8</span>
+                <span class="tier-hero-name">真: 拉麥爾</span>
+              </div>
+              <div class="tier-hero-desc">點擊任一圖片可放大（說明附圖）。</div>
+            </div>
+            <div class="tier-hero-right">
+              <button class="nav-btn" type="button" data-nav="prev">← 上一套</button>
+              <button class="nav-btn" type="button" data-nav="next">下一套 →</button>
+            </div>
+          </div>
+
+          <div class="piece-grid">
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">頭</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./真拉麥爾頭.png" alt="真: 拉麥爾｜頭（說明附圖）" data-title="真: 拉麥爾｜頭（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">上衣</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./真拉麥爾上衣.png" alt="真: 拉麥爾｜上衣（說明附圖）" data-title="真: 拉麥爾｜上衣（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">下褲</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./真拉麥爾下褲.png" alt="真: 拉麥爾｜下褲（說明附圖）" data-title="真: 拉麥爾｜下褲（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">鞋</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./真拉麥爾鞋.png" alt="真: 拉麥爾｜鞋（說明附圖）" data-title="真: 拉麥爾｜鞋（說明附圖）">
+            </div>
+            
+          </div>
+        </section>
+        
+
+        <section class="tier-panel" data-tier-panel="8" style="display:none">
+          <div class="tier-hero">
+            <div class="tier-hero-left">
+              <div class="tier-hero-badge">
+                <span class="tier-badge big">T9</span>
+                <span class="tier-hero-name">龍之獄炎</span>
+              </div>
+              <div class="tier-hero-desc">點擊任一圖片可放大（說明附圖）。</div>
+            </div>
+            <div class="tier-hero-right">
+              <button class="nav-btn" type="button" data-nav="prev">← 上一套</button>
+              <button class="nav-btn" type="button" data-nav="next">下一套 →</button>
+            </div>
+          </div>
+
+          <div class="piece-grid">
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">頭</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./龍之獄炎頭.png" alt="龍之獄炎｜頭（說明附圖）" data-title="龍之獄炎｜頭（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">上衣</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./龍之獄炎上衣.png" alt="龍之獄炎｜上衣（說明附圖）" data-title="龍之獄炎｜上衣（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">下褲</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./龍之獄炎下褲.png" alt="龍之獄炎｜下褲（說明附圖）" data-title="龍之獄炎｜下褲（說明附圖）">
+            </div>
+            
+            <div class="piece">
+              <div class="piece-top">
+                <div class="piece-title">鞋</div>
+                <div class="piece-sub">說明附圖</div>
+              </div>
+              <img class="piece-img" src="./龍之獄炎鞋.png" alt="龍之獄炎｜鞋（說明附圖）" data-title="龍之獄炎｜鞋（說明附圖）">
+            </div>
+            
+          </div>
+        </section>
+        
+            </main>
+          </div>
+        </div>
+
+        <div class="footer">© 寶寶希望戀曲｜防具品級系統</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <figure>
+      <img id="lightboxImg" alt="">
+      <div class="bar">
+        <div id="lightboxTitle">說明附圖</div>
+        <button type="button" id="lightboxClose">關閉 ✕</button>
+      </div>
+    </figure>
+  </div>
+
+  <script>
+    (function(){
+      const btns = Array.from(document.querySelectorAll('.tier-btn'));
+      const panels = Array.from(document.querySelectorAll('.tier-panel'));
+      let current = 0;
+
+      function show(idx){
+        if(idx < 0) idx = panels.length - 1;
+        if(idx >= panels.length) idx = 0;
+        current = idx;
+        btns.forEach((b,i)=> b.setAttribute('aria-selected', i===idx ? 'true':'false'));
+        panels.forEach((p,i)=> p.style.display = (i===idx ? 'block' : 'none'));
+        const stage = document.querySelector('.tier-stage');
+        if(stage) stage.scrollTo({top:0, behavior:'smooth'});
+      }
+
+      btns.forEach((b)=>{
+        b.addEventListener('click', ()=>{
+          const idx = Number(b.dataset.tier || 0);
+          show(idx);
+        });
+      });
+
+      document.addEventListener('click', (e)=>{
+        const nav = e.target.closest('button[data-nav]');
+        if(nav){
+          if(nav.dataset.nav === 'prev') show(current - 1);
+          if(nav.dataset.nav === 'next') show(current + 1);
+        }
+      });
+
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbTitle = document.getElementById('lightboxTitle');
+      const btnClose = document.getElementById('lightboxClose');
+
+      function open(src, title){
+        lbImg.src = src;
+        lbImg.alt = title || '說明附圖';
+        lbTitle.textContent = title || '說明附圖';
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden','false');
+      }
+      function close(){
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden','true');
+        lbImg.src = '';
+      }
+
+      document.addEventListener('click', (e)=>{
+        const img = e.target.closest('img[data-title]');
+        if(img) open(img.src, img.dataset.title);
+      });
+
+      btnClose.addEventListener('click', close);
+      lb.addEventListener('click', (e)=>{ if(e.target === lb) close(); });
+      document.addEventListener('keydown', (e)=>{
+        if(e.key === 'Escape') close();
+        if(e.key === 'ArrowLeft') show(current - 1);
+        if(e.key === 'ArrowRight') show(current + 1);
+      });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>

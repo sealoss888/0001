@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>日常活動</title>
+  <link rel="stylesheet" href="./shared.css">
+
+  <style>
+    /* 本頁專用：公告式排版 + 可愛RPG卡片 */
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:999px;
+      background:rgba(255,255,255,.88);
+      border:1px solid rgba(0,0,0,.10);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+      font-size:12px;color:var(--muted);text-decoration:none;
+    }
+    .chip b{color:var(--ink)}
+    .section{
+      margin-top:14px;
+      padding:16px;
+      border-radius:18px;
+      background:rgba(255,255,255,.90);
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow: var(--shadow2);
+    }
+    .head{
+      display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+      margin-bottom:10px;
+    }
+    .title{
+      display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    }
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 10px;border-radius:999px;
+      background:rgba(255,245,220,.95);
+      border:1px solid rgba(0,0,0,.08);
+      font-size:12px;
+    }
+    .meta{
+      display:grid;
+      gap:6px;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .meta b{color:var(--ink)}
+    .block{
+      margin-top:10px;
+      padding:12px 12px;
+      border-radius:14px;
+      background:rgba(255,255,255,.85);
+      border:1px solid rgba(0,0,0,.08);
+    }
+    .block h4{
+      margin:0 0 8px;
+      font-size:13px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .block ul{margin:0;padding-left:18px;line-height:1.9;font-size:13px}
+    .block p{margin:0;line-height:1.9;font-size:13px}
+    .drops{
+      display:flex;flex-wrap:wrap;gap:8px;margin-top:8px
+    }
+    .drop-pill{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:6px 10px;border-radius:999px;
+      background:rgba(240,250,255,.9);
+      border:1px solid rgba(0,0,0,.08);
+      font-size:12px;
+    }
+    .gallery{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
+    }
+    @media (max-width:980px){.gallery{grid-template-columns: repeat(2, 1fr);}}
+    .shot{
+      border-radius:14px;
+      overflow:hidden;
+      border:1px solid rgba(0,0,0,.10);
+      background:#fff;
+      box-shadow: 0 10px 18px rgba(0,0,0,.12);
+    }
+    .shot img{width:100%;height:160px;object-fit:cover;display:block}
+    .shot small{display:block;padding:8px 10px;color:var(--muted);font-size:12px}
+  
+    /* 圖片點擊放大（Lightbox） */
+    .shot{cursor: zoom-in;}
+    .zoomable{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(0,0,0,.10);box-shadow:0 10px 18px rgba(0,0,0,.12);}
+    .lightbox{
+      position:fixed; inset:0;
+      display:none;
+      align-items:center; justify-content:center;
+      padding:20px;
+      background: rgba(0,0,0,.72);
+      z-index:9999;
+    }
+    .lightbox.open{display:flex;}
+    .lightbox-inner{
+      max-width:min(1100px, 96vw);
+      max-height:92vh;
+      width:100%;
+      border-radius:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(245,245,245,.92));
+      border:1px solid rgba(255,215,140,.40);
+      box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.65);
+      overflow:hidden;
+      position:relative;
+    }
+    .lightbox-bar{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 12px;
+      background: linear-gradient(180deg, rgba(123,74,30,.92), rgba(92,52,19,.92));
+      color: rgba(255,255,255,.92);
+    }
+    .lightbox-title{
+      font-size:13px;
+      text-shadow: 0 2px 10px rgba(0,0,0,.35);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      padding-right:10px;
+    }
+    .lightbox-close{
+      width:34px; height:34px;
+      border-radius:12px;
+      display:grid; place-items:center;
+      cursor:pointer;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+      user-select:none;
+    }
+    .lightbox-close:hover{filter:brightness(1.06);}
+    .lightbox-body{
+      padding:12px;
+      background:
+        radial-gradient(900px 520px at 20% 0%, rgba(255,255,255,.55) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(255,252,242,.95), rgba(255,245,220,.90));
+    }
+    .lightbox-body img{
+      width:100%;
+      height:auto;
+      max-height: calc(92vh - 56px - 24px);
+      object-fit: contain;
+      border-radius:14px;
+      border:1px solid rgba(0,0,0,.12);
+      box-shadow: 0 14px 30px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.65);
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <h1>日常活動</h1>
+        <p>每週固定活動｜時間、入口與玩法說明</p>
+      </div>
+      <a class="btn" href="./index.html">🏠 回到首頁</a>
+    </div>
+
+    <div class="card">
+      <div class="inner">
+        <div class="wood-title">🗓️ 每週活動一覽</div>
+        <div class="chips">
+          <a class="chip" href="#tue"><span>⚔️</span><b>週二</b> 全民大亂鬥</a>
+          <a class="chip" href="#wed"><span>🧧</span><b>週三</b> 天降紅包雨</a>
+          <a class="chip" href="#thu"><span>🐤</span><b>週四</b> 一起找咕咕</a>
+          <a class="chip" href="#fri"><span>🏆</span><b>週五</b> 積分爭奪戰</a>
+          <a class="chip" href="#sat"><span>⚡</span><b>週六</b> 雷霆戰場</a>
+          <a class="chip" href="#sun"><span>🕳️</span><b>週日</b> 魔界裂縫</a>
+        </div>
+
+        <!-- 週二 -->
+        <div id="tue" class="section">
+          <div class="head">
+            <div class="title">
+              <div class="badge">⚔️ 週二</div>
+              <b style="font-size:16px;">全民大亂鬥</b>
+            </div>
+            <div class="meta">
+              <div><b>活動開放時間：</b>每週二 20:00 開啟</div>
+              <div><b>活動入口：</b>獅子城馬夫旁 NPC【活動NPC】</div>
+            </div>
+          </div>
+
+          <div class="block">
+            <h4>🎮 活動玩法</h4>
+            <ul>
+              <li>通過活動 NPC 進入地圖後，需等待 10 分鐘準備時間（期間無法組隊進入）。</li>
+              <li>準備階段結束後，正式開啟大亂鬥事件。</li>
+              <li>地圖內無法查看他人裝備與角色名，所有角色名稱將統一覆蓋。</li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <h4>🎁 掉落與寶箱</h4>
+            <p>活動開始後，地圖中將刷新特殊怪物【攜帶寶藏的盜賊】，掉落包括：</p>
+            <div class="drops">
+              <span class="drop-pill">🔴 紅寶石</span>
+              <span class="drop-pill">💎 鑽石</span>
+              <span class="drop-pill">💗 粉紅鑽</span>
+              <span class="drop-pill">⭐ 聲望值</span>
+            </div>
+            <p style="margin-top:8px;">地圖祭壇平台將刷新 4 個獎勵寶箱，每個寶箱掉落對應獎勵禮包 x1。</p>
+          </div>
+
+          <div class="gallery">
+            <div class="shot"><img class="zoomable" src="./brawl1.png" alt="全民大亂鬥縮圖 1"><small>說明附圖</small></div>
+            <div class="shot"><img class="zoomable" src="./brawl2.png" alt="全民大亂鬥縮圖 2"><small>說明附圖</small></div>
+          </div>
+        </div>
+
+        <!-- 週三 -->
+        <div id="wed" class="section">
+          <div class="head">
+            <div class="title">
+              <div class="badge">🧧 週三</div>
+              <b style="font-size:16px;">天降紅包雨</b>
+            </div>
+            <div class="meta">
+              <div><b>活動開放時間：</b>每週三 20:00～20:10</div>
+              <div><b>活動地點：</b>樂園鎮全地圖</div>
+            </div>
+          </div>
+
+          <div class="block">
+            <h4>🎮 活動內容</h4>
+            <p>活動開始後，全服將發佈公告通知。自 20:00 起，樂園鎮全地圖將陸續刷新愛疼點數道具，活動持續至 20:10 準時結束。</p>
+          </div>
+        </div>
+
+        <!-- 週四 -->
+        <div id="thu" class="section">
+          <div class="head">
+            <div class="title">
+              <div class="badge">🐤 週四</div>
+              <b style="font-size:16px;">一起找咕咕</b>
+            </div>
+            <div class="meta">
+              <div><b>活動開放時間：</b>每週四 20:00 開啟</div>
+              <div><b>活動入口：</b>獅子城馬夫旁 NPC【活動NPC】</div>
+            </div>
+          </div>
+
+          <div class="block">
+            <h4>🎮 活動玩法</h4>
+            <ul>
+              <li>通過獅子城 NPC【活動NPC】進入地圖，進入後需等待 10 分鐘開始戰鬥（等待期間無法使用 PVP 功能）。</li>
+              <li>活動開始後，地圖將刷新大量咕咕，玩家需找出其中不同的咕咕並擊殺；成功擊殺將進入等待區，擊殺錯誤則將被送回獅子城。</li>
+              <li>每一輪獎勵將透過信箱發放。</li>
+              <li>每一輪中正確的咕咕數量將以倍數級減少。</li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <h4>🎁 各輪獎勵（寶箱）</h4>
+            <ul>
+              <li>找碴第 1 輪獎勵寶箱：伊索德的結晶粉末 x2</li>
+              <li>找碴第 2 輪獎勵寶箱：3000 聲望藥水 x1</li>
+              <li>找碴第 3 輪獎勵寶箱：高手的發條箱 1 個（可交易）x1</li>
+              <li>找碴第 4 輪獎勵寶箱：咕咕大力丸 x10</li>
+              <li>找碴第 5 輪獎勵寶箱：銅製計時器 50 疼愛點 x1</li>
+              <li>找碴第 6 輪獎勵寶箱：銅製計時器 100 疼愛點 x1</li>
+              <li>找碴第 7 輪獎勵寶箱：銅製計時器 100 疼愛點 x1；石頭屬性固定卷 x3</li>
+              <li>找碴第 8 輪獎勵寶箱：銅製計時器 300 疼愛點 x1；靈魂粉末 x3；寵物鑒定師的失誤 x1</li>
+              <li>找碴第 9 輪獎勵寶箱：銅製計時器 500 疼愛點 x1；靈魂粉末 x3；寵物鑒定師的差錯 x1</li>
+              <li>找碴第 10 輪獎勵寶箱：靈魂粉末 x5；伊索德結晶粉末 x30；黃金寶石箱鑰匙 x5；哈比兔氣球 x5；代金卷 x1；水晶 x10；紅寶石 x10；鉆石 x10</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 週五 -->
+        <div id="fri" class="section">
+          <div class="head">
+            <div class="title">
+              <div class="badge">🏆 週五</div>
+              <b style="font-size:16px;">積分爭奪戰</b>
+            </div>
+            <div class="meta">
+              <div><b>活動開放時間：</b>每週五 20:00 開啟</div>
+              <div><b>活動入口：</b>獅子城馬夫旁 NPC【活動NPC】</div>
+            </div>
+          </div>
+
+          <div class="block">
+            <h4>🎮 活動內容</h4>
+            <ul>
+              <li>活動開始後全服系統公告，玩家透過 NPC 進入地圖。</li>
+              <li>進入地圖後等待 10 分鐘準備時間（期間無法組隊進入），隨後活動正式開始。</li>
+              <li>玩家將隨機分為紅方陣營與藍方陣營。</li>
+              <li>遊戲介面頂端即時顯示雙方陣營總分，最終以分數較高的一方為勝方。</li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <h4>💎 核心機制</h4>
+            <ul>
+              <li>地圖中央區域會刷新【發光結晶體】。</li>
+              <li>擊殺【發光結晶體】可掉落【團體賽榮譽積分】，拾取後己方陣營總分 +1。</li>
+              <li>若當前分數落後的一方成功擊殺【發光結晶體】，可獲得【逆風翻盤 buff】加成。</li>
+              <li>Buff 效果隨時間逐步提升：攻魔防 +10% → +20% → +30% → +40% → +50%</li>
+              <li>擊殺對方陣營角色可為己方陣營增加積分，角色死亡後需等待 60 秒復活時間。</li>
+              <li>活動結束後系統自動判定勝方與敗方，並彈出獎勵領取窗口。</li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <h4>🎁 獎勵</h4>
+            <p><b>獲勝者榮譽寶箱</b>：銀製計時器[500愛疼點]、高手的發條、武爾坎努斯的發條、布魯卡奴的特殊寶石箱、寵物鑑定師的失誤/錯誤、強化鑽石能力石、強化粉紅鑽能力石、超越鑽石能力石…</p>
+            <p style="margin-top:8px;"><b>積分戰參與寶箱</b>：銅製計時器[100愛疼點]、水滴鑽石300W、黃金首飾、各屬性寶石、銀製計時器[500愛疼點]…</p>
+          </div>
+
+          <div class="gallery">
+            <div class="shot"><img class="zoomable" src="./score1.png" alt="積分爭奪戰縮圖 1"><small>說明附圖</small></div>
+            <div class="shot"><img class="zoomable" src="./score2.png" alt="積分爭奪戰縮圖 2"><small>說明附圖</small></div>
+            <div class="shot"><img class="zoomable" src="./score3.png" alt="積分爭奪戰縮圖 3"><small>說明附圖</small></div>
+          </div>
+        </div>
+
+        <!-- 週六 -->
+        <div id="sat" class="section">
+          <div class="head">
+            <div class="title">
+              <div class="badge">⚡ 週六</div>
+              <b style="font-size:16px;">雷霆戰場</b>
+            </div>
+            <div class="meta">
+              <div><b>活動開放時間：</b>每週六 20:00 開啟</div>
+              <div><b>活動入口：</b>獅子城馬夫旁 NPC【活動NPC】</div>
+            </div>
+          </div>
+
+          <div class="block">
+            <h4>🎮 活動玩法</h4>
+            <ul>
+              <li>透過獅子城 NPC【活動】進入地圖，進入後需等待 10 分鐘開始戰鬥（等待期間無法使用 PVP 功能）。</li>
+              <li>等待時間結束後將無法再進入地圖。</li>
+              <li>進入地圖後，每位玩家頭部將獲得標記，初始雷霆點數為 0。</li>
+              <li>擊殺雷霆礦晶可增加雷霆點數（上限 20）。若被其他玩家擊殺，點數會被對手搶奪並疊加。</li>
+              <li>地圖四個方形角落附近共有 4 個 NPC，可回收雷霆點數；回收後點數歸零。</li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <h4>🎁 點數回收獎勵</h4>
+            <ul>
+              <li>點數 1～4：雷霆礦場銅寶箱</li>
+              <li>點數 5～9：雷霆礦場銀寶箱</li>
+              <li>點數 10～19：雷霆礦場金寶箱</li>
+              <li>點數 20：雷霆礦場玉寶箱</li>
+            </ul>
+            <p style="margin-top:8px;">※ 注意：無論回收時有多少雷霆點數，回收後點數都將歸零。<br>※ 提示：本戰場進行 PVP 不會增加邪惡/chaos 值。</p>
+          </div>
+
+          <div class="block">
+            <h4>📦 寶箱內容物</h4>
+            <p>銅/銀/金/玉寶箱皆包含：計時器、各屬性寶石、固定卷、高手的發條、強化能力石碎片、錢袋等；玉寶箱額外包含真·蔬果男/女妖精等稀有內容。</p>
+          </div>
+        </div>
+
+        <!-- 週日 -->
+        <div id="sun" class="section">
+          <div class="head">
+            <div class="title">
+              <div class="badge">🕳️ 週日</div>
+              <b style="font-size:16px;">魔界裂縫</b>
+            </div>
+            <div class="meta">
+              <div><b>活動開放時間：</b>每週日 20:00 開啟</div>
+              <div><b>活動入口：</b>NPC【魔界裂縫入口】</div>
+              <div><b>進入條件：</b>深淵之匙</div>
+            </div>
+          </div>
+
+          <div class="block">
+            <h4>🎮 活動玩法</h4>
+            <ul>
+              <li>前往獅子城，經由 NPC【魔界裂縫入口】進入活動地圖。</li>
+              <li>地圖內有 10 分鐘準備時間，期間無法進行 PVP；準備階段結束後入口關閉，無法再進入。</li>
+              <li>活動開始後，地圖將分批刷新大量魔界怪物；擊殺怪物可獲大量寶石與聲望獎勵，同時個人積分 +1。</li>
+              <li>活動結束後，根據個人總積分進行排名，獎勵將透過信箱發放。</li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <h4>💡 溫馨提示</h4>
+            <ul>
+              <li>分數第一名的玩家將獲得專屬道具獎勵。</li>
+              <li>可隨時點選 NPC【魔界裂縫入口】查詢下次開啟時間。</li>
+            </ul>
+          </div>
+
+          <div class="gallery">
+            <div class="shot"><img class="zoomable" src="./rift1.png" alt="魔界裂縫縮圖 1"><small>說明附圖</small></div>
+            <div class="shot"><img class="zoomable" src="./rift2.png" alt="魔界裂縫縮圖 2"><small>說明附圖</small></div>
+            <div class="shot"><img class="zoomable" src="./rift3.png" alt="魔界裂縫縮圖 3"><small>說明附圖</small></div>
+            <div class="shot"><img class="zoomable" src="./rift4.png" alt="魔界裂縫縮圖 4"><small>說明附圖</small></div>
+          </div>
+        </div>
+
+        <div class="footer">© 寶寶希望戀曲｜日常活動</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox（圖片點擊放大） -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-inner" role="dialog" aria-modal="true" aria-label="圖片預覽">
+      <div class="lightbox-bar">
+        <div class="lightbox-title" id="lightboxTitle">說明附圖</div>
+        <div class="lightbox-close" id="lightboxClose" title="關閉">✕</div>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="說明附圖">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbTitle = document.getElementById('lightboxTitle');
+      const lbClose = document.getElementById('lightboxClose');
+
+      function openLightbox(src, title){
+        lbImg.src = src;
+        lbTitle.textContent = title || '說明附圖';
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLightbox(){
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden', 'true');
+        lbImg.src = '';
+        document.body.style.overflow = '';
+      }
+
+      // 點擊縮圖 → 放大
+      document.querySelectorAll('.zoomable').forEach(img=>{
+        img.addEventListener('click', ()=>{
+          const title = img.getAttribute('alt') || '說明附圖';
+          openLightbox(img.getAttribute('src'), '說明附圖');
+        });
+      });
+
+      // 點擊背景關閉（點到內框不關）
+      lb.addEventListener('click', (e)=>{
+        if(e.target === lb) closeLightbox();
+      });
+      lbClose.addEventListener('click', closeLightbox);
+
+      // ESC 關閉
+      window.addEventListener('keydown', (e)=>{
+        if(e.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
+      });
+    })();
+  </script>
+
+</body>
+</html>

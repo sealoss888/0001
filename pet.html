@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>寵物介紹｜寶寶希望戀曲</title>
+  <link rel="stylesheet" href="./shared.css">
+  <style>
+    .two-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+    /* 說明區：更有層次的卡片 */
+    .rule-grid{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+    @media (max-width:860px){.rule-grid{grid-template-columns:1fr}}
+    .rule-card{
+      border-radius:16px;
+      background:rgba(255,255,255,.92);
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow:var(--shadow2);
+      padding:14px 14px 12px;
+    }
+    .rule-card .hd{display:flex;align-items:center;gap:10px}
+    .rule-card .hd .ico{
+      width:40px;height:40px;border-radius:16px;display:grid;place-items:center;
+      background:#fff;border:1px solid rgba(0,0,0,.08);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+      flex:0 0 auto;
+      font-size:18px;
+    }
+    .rule-card .hd b{font-size:14px}
+    .rule-card ul{margin:10px 0 0; padding-left:18px}
+    .rule-card li{margin:6px 0; line-height:1.6}
+    .rule-card .sub{margin-top:6px}
+
+    /* 強度階梯 */
+    .ladder{
+      margin-top:14px;
+      padding:12px;
+      border-radius:18px;
+      background:rgba(255,255,255,.92);
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow:var(--shadow2);
+    }
+    .ladder-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .ladder-note{color:var(--muted);font-size:12px;margin:0}
+    .ladder-row{
+      margin-top:10px;
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:10px;
+    }
+    @media (max-width:980px){.ladder-row{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:520px){.ladder-row{grid-template-columns:repeat(2,1fr)}}
+    .ladder-item{
+      border-radius:16px;
+      padding:10px;
+      background:#fff;
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow:var(--shadow2);
+      cursor:pointer;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      user-select:none;
+      transition:.15s transform;
+      position:relative;
+      overflow:hidden;
+    }
+    .ladder-item:hover{transform:translateY(-1px)}
+    .ladder-item .rank{
+      width:34px;height:34px;border-radius:14px;
+      display:grid;place-items:center;
+      background:linear-gradient(180deg,#ffeaa6,#f7c85a);
+      border:1px solid rgba(0,0,0,.1);
+      font-weight:900;
+      font-variant-numeric:tabular-nums;
+    }
+    .ladder-item .txt b{font-size:13px}
+    .ladder-item .txt div{font-size:12px;color:var(--muted);margin-top:2px}
+    .ladder-item::after{
+      content:"";
+      position:absolute;inset:auto -60px -60px auto;
+      width:140px;height:140px;border-radius:999px;
+      background:radial-gradient(circle at 30% 30%, rgba(70,194,122,.30), transparent 60%);
+      pointer-events:none;
+    }
+    .ladder-legend{
+      margin-top:10px;
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .legend-pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:999px;background:#fff;
+      border:1px solid rgba(0,0,0,.1);font-size:12px;
+    }
+
+    /* 系列區 */
+    .series{margin-top:16px;padding-top:10px;border-top:1px dashed rgba(0,0,0,.12);scroll-margin-top:100px;}
+    .series-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+    .series-title{display:flex;align-items:center;gap:10px}
+    .series-title b{font-size:15px}
+    .count-pill{font-variant-numeric: tabular-nums;}
+
+    .img-grid{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+    @media (max-width:980px){.img-grid{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:720px){.img-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:460px){.img-grid{grid-template-columns:1fr}}
+
+    /* 縮圖：整張呈現（contain） */
+    .thumb{
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(0,0,0,.08);
+      background:#fff;
+      box-shadow:var(--shadow2);
+      cursor:zoom-in;
+      position:relative;
+      transition:.15s transform;
+    }
+    .thumb:hover{transform:translateY(-1px)}
+    .thumb .imgbox{
+      background:linear-gradient(180deg, rgba(0,0,0,.04), rgba(0,0,0,.02));
+      display:grid;
+      place-items:center;
+      padding:10px;
+      min-height:260px;
+    }
+    .thumb img{
+      width:100%;
+      height:240px;
+      object-fit:contain;
+      display:block;
+      border-radius:12px;
+      background:#fff;
+    }
+    .cap{
+      position:absolute;
+      left:10px;
+      bottom:10px;
+      padding:7px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.92);
+      border:1px solid rgba(0,0,0,.10);
+      font-size:12px;
+      box-shadow:var(--shadow2);
+    }
+
+    /* Lightbox：左右箭頭 + 計數 */
+    .lb{
+      position:fixed;inset:0;background:rgba(0,0,0,.72);
+      display:none;align-items:center;justify-content:center;padding:18px;z-index:999;
+    }
+    .lb.open{display:flex}
+    .lb-box{
+      max-width:min(1040px, 96vw);
+      max-height:92vh;
+      background:rgba(255,255,255,.94);
+      border:1px solid rgba(255,255,255,.25);
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 20px 60px rgba(0,0,0,.35);
+      width:100%;
+    }
+    .lb-top{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding:10px 12px;background:rgba(255,255,255,.88);
+      border-bottom:1px solid rgba(0,0,0,.08);
+    }
+    .lb-top .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .lb-top b{font-size:13px}
+    .lb-count{color:var(--muted);font-size:12px}
+    .lb-actions{display:flex;gap:8px;align-items:center}
+    .lb-btn{
+      border:0;background:#fff;border-radius:12px;cursor:pointer;
+      padding:8px 10px;box-shadow:var(--shadow2);font-weight:800;
+    }
+    .lb-imgwrap{
+      background:radial-gradient(900px 600px at 30% 10%, rgba(255,255,255,.10), transparent 60%), #0e0e0e;
+      display:grid;place-items:center;
+      position:relative;
+      min-height:360px;
+    }
+    .lb-imgwrap img{max-width:100%;max-height:82vh;display:block}
+    .nav-arrow{
+      position:absolute;top:50%;transform:translateY(-50%);
+      width:44px;height:44px;border-radius:16px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.12);
+      backdrop-filter: blur(6px);
+      color:#fff;
+      display:grid;place-items:center;
+      cursor:pointer;
+      user-select:none;
+    }
+    .nav-arrow:hover{background:rgba(255,255,255,.18)}
+    .nav-prev{left:12px}
+    .nav-next{right:12px}
+    @media (max-width:520px){
+      .nav-arrow{width:40px;height:40px;border-radius:14px}
+      .nav-prev{left:8px}.nav-next{right:8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <h1>寵物介紹</h1>
+        <p>寶寶希望戀曲｜進化規則與素質附圖</p>
+      </div>
+
+      <div class="two-actions">
+        <a class="btn" href="./index.html">🏠 回到首頁</a>
+        <a class="btn" href="./pet-title.html">🏷️ 寵物稱號</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="inner">
+        <div class="wood-title">🐾 寵物系統說明</div>
+
+        <div class="rule-grid">
+          <div class="rule-card">
+            <div class="hd">
+              <div class="ico">🌟</div>
+              <div>
+                <b>1～5 階：全系列自動進化</b>
+                <div class="sub">種子、咕咕、鳥蛋、黑龍、曼德拉、三尾狐</div>
+              </div>
+            </div>
+            <ul>
+              <li><b>佩戴後自動進化</b>，無需任何材料。</li>
+              <li>當寵物達到 <b>+9 且 100%</b> 時，系統會自動進化並在對話窗提示。</li>
+            </ul>
+          </div>
+
+          <div class="rule-card">
+            <div class="hd">
+              <div class="ico">🧬</div>
+              <div>
+                <b>5～6 階：進化道具 + NPC</b>
+                <div class="sub">依系列不同使用不同材料</div>
+              </div>
+            </div>
+            <ul>
+              <li><b>種子／咕咕／鳥蛋：</b>進化之心 10%～100%（共 10 種）</li>
+              <li><b>黑龍／曼德拉／三尾狐：</b>進化的樹葉 10%～100%（共 10 種）</li>
+              <li>進化 NPC：<b>寵物管理員</b></li>
+              <li>高級 Boss 掉落對應「6階寶箱」，開出 10%～100% 隨機 1 個。</li>
+            </ul>
+          </div>
+
+          <div class="rule-card">
+            <div class="hd">
+              <div class="ico">🔧</div>
+              <div>
+                <b>6～7 階：合成進階</b>
+                <div class="sub">快速整理重點</div>
+              </div>
+            </div>
+            <ul>
+              <li>寵物大師 NPC：<b>5 隻 6 階</b> 合成 <b>1 隻 7 階</b></li>
+              <li>（種子／咕咕／鳥蛋 皆適用此規則）</li>
+            </ul>
+          </div>
+
+          <div class="rule-card">
+            <div class="hd">
+              <div class="ico">♻️</div>
+              <div>
+                <b>5 階回收：兌換聲望</b>
+                <div class="sub">多餘寵物別浪費</div>
+              </div>
+            </div>
+            <ul>
+              <li>回收 NPC：道具店「<b>寵物回收</b>」</li>
+              <li>種子：<b>2000</b>｜咕咕：<b>5000</b>｜鳥蛋：<b>8000</b></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="wood-title" style="margin-top:16px;">📈 強度階梯</div>
+        <div class="ladder">
+          <div class="ladder-head">
+            <p class="ladder-note">由上而下（或由左至右）為 <b>弱 → 強</b>，點擊可快速跳到該系列附圖。</p>
+            <span class="pill">🖼️ 點縮圖可放大｜在放大視窗用 <b>← →</b> 或箭頭按鈕切換</span>
+          </div>
+          <div class="ladder-row" id="ladderRow"></div>
+          <div class="ladder-legend">
+            <span class="legend-pill">① 種子</span>
+            <span class="legend-pill">② 咕咕</span>
+            <span class="legend-pill">③ 鳥蛋</span>
+            <span class="legend-pill">④ 黑龍</span>
+            <span class="legend-pill">⑤ 曼德拉</span>
+            <span class="legend-pill">⑥ 三尾狐</span>
+          </div>
+        </div>
+
+        <div class="wood-title" style="margin-top:16px;">🖼️ 寵物素質附圖</div>
+        <p class="sub"><b></b><b></b></p>
+
+        <div id="seriesMount"></div>
+
+        <div class="footer">© 寶寶希望戀曲｜寵物介紹</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lb" class="lb" aria-hidden="true">
+    <div class="lb-box" role="dialog" aria-modal="true">
+      <div class="lb-top">
+        <div class="meta">
+          <b id="lbTitle">附圖</b>
+          <span class="lb-count" id="lbCount">1 / 1</span>
+        </div>
+        <div class="lb-actions">
+          <button class="lb-btn" id="lbPrev" title="上一張（←）">←</button>
+          <button class="lb-btn" id="lbNext" title="下一張（→）">→</button>
+          <button class="lb-btn" id="lbClose" title="關閉（Esc）">✕</button>
+        </div>
+      </div>
+      <div class="lb-imgwrap" id="lbWrap">
+        <div class="nav-arrow nav-prev" id="lbPrev2" title="上一張（←）">‹</div>
+        <img id="lbImg" alt="" />
+        <div class="nav-arrow nav-next" id="lbNext2" title="下一張（→）">›</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 強度階梯（弱 → 強）
+    const SERIES = [
+      { key:'seed',  label:'🌱 種子系列',   prefix:'1', count:10, rank:1 },
+      { key:'gugu',  label:'🐤 咕咕系列',   prefix:'2', count:10, rank:2 },
+      { key:'egg',   label:'🥚 鳥蛋系列',   prefix:'3', count:12, rank:3 },
+      { key:'black', label:'🐉 黑龍系列',   prefix:'4', count:8,  rank:4 },
+      { key:'manda', label:'🌿 曼德拉系列', prefix:'5', count:8,  rank:5 },
+      { key:'fox',   label:'🦊 三尾狐系列', prefix:'6', count:8,  rank:6 },
+    ];
+
+    const mount = document.getElementById('seriesMount');
+    const ladderRow = document.getElementById('ladderRow');
+
+    function imgPath(prefix, i){ return `./${prefix} (${i}).png`; }
+
+    // 全站順序清單：用於 lightbox 左右切換
+    const FLAT = [];
+    const FLAT_META = []; // {title, src}
+    function buildFlat(){
+      FLAT.length = 0; FLAT_META.length = 0;
+      SERIES.forEach(s=>{
+        for(let i=1;i<=s.count;i++){
+          const src = imgPath(s.prefix, i);
+          const title = `${s.label}｜附圖 ${i}`;
+          FLAT.push(src);
+          FLAT_META.push({title, src});
+        }
+      });
+    }
+
+    function renderLadder(){
+      ladderRow.innerHTML = '';
+      SERIES.forEach(s=>{
+        const el = document.createElement('div');
+        el.className = 'ladder-item';
+        el.innerHTML = `
+          <div class="rank">${s.rank}</div>
+          <div class="txt">
+            <b>${s.label}</b>
+            <div>${s.count} 張附圖</div>
+          </div>
+        `;
+        el.addEventListener('click', ()=>{
+          const target = document.getElementById(`sec-${s.key}`);
+          if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+        });
+        ladderRow.appendChild(el);
+      });
+    }
+
+    function renderSeries(){
+      mount.innerHTML = '';
+      SERIES.forEach(s => {
+        const wrap = document.createElement('div');
+        wrap.className = 'series';
+        wrap.id = `sec-${s.key}`;
+
+        const head = document.createElement('div');
+        head.className = 'series-head';
+
+        const title = document.createElement('div');
+        title.className = 'series-title';
+        title.innerHTML = `
+          <div class="menu-ico" style="width:44px;height:44px;">${s.label.split(' ')[0]}</div>
+          <div>
+            <b>${s.label}</b>
+            <div class="sub">強度階梯：<b>${s.rank}</b>（弱 → 強）｜檔名前綴：${s.prefix}</div>
+          </div>
+        `;
+
+        const pill = document.createElement('div');
+        pill.className = 'pill count-pill';
+        pill.innerHTML = `📌 圖片數：<b>${s.count}</b>`;
+
+        head.appendChild(title);
+        head.appendChild(pill);
+
+        const grid = document.createElement('div');
+        grid.className = 'img-grid';
+
+        for(let i=1;i<=s.count;i++){
+          const tile = document.createElement('div');
+          tile.className = 'thumb';
+          tile.tabIndex = 0;
+
+          const src = imgPath(s.prefix, i);
+          const label = `${s.label}｜附圖 ${i}`;
+
+          tile.innerHTML = `
+            <div class="imgbox">
+              <img loading="lazy" src="${src}" alt="${label}">
+            </div>
+            <div class="cap">附圖 ${i}</div>
+          `;
+
+          tile.addEventListener('click', ()=> openBySrc(src));
+          tile.addEventListener('keydown', (e)=>{
+            if(e.key==='Enter' || e.key===' '){
+              e.preventDefault();
+              openBySrc(src);
+            }
+          });
+          grid.appendChild(tile);
+        }
+
+        wrap.appendChild(head);
+        wrap.appendChild(grid);
+        mount.appendChild(wrap);
+      });
+    }
+
+    // Lightbox with prev/next
+    const lb = document.getElementById('lb');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbCount = document.getElementById('lbCount');
+    const lbClose = document.getElementById('lbClose');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
+    const lbPrev2 = document.getElementById('lbPrev2');
+    const lbNext2 = document.getElementById('lbNext2');
+    const lbWrap = document.getElementById('lbWrap');
+
+    let curIndex = -1;
+
+    function openByIndex(idx){
+      if(idx < 0) idx = FLAT_META.length - 1;
+      if(idx >= FLAT_META.length) idx = 0;
+      curIndex = idx;
+
+      const item = FLAT_META[curIndex];
+      lbTitle.textContent = item.title;
+      lbImg.src = item.src;
+      lbCount.textContent = `${curIndex + 1} / ${FLAT_META.length}`;
+
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openBySrc(src){
+      const idx = FLAT.indexOf(src);
+      openByIndex(idx >= 0 ? idx : 0);
+    }
+
+    function closeLB(){
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden','true');
+      lbImg.src = '';
+      document.body.style.overflow = '';
+      curIndex = -1;
+    }
+
+    function prev(){ if(curIndex === -1) return; openByIndex(curIndex - 1); }
+    function next(){ if(curIndex === -1) return; openByIndex(curIndex + 1); }
+
+    lbClose.addEventListener('click', closeLB);
+    lb.addEventListener('click', (e)=>{ if(e.target === lb) closeLB(); });
+    lbWrap.addEventListener('click', (e)=>{ e.stopPropagation(); });
+
+    lbPrev.addEventListener('click', prev);
+    lbNext.addEventListener('click', next);
+    lbPrev2.addEventListener('click', prev);
+    lbNext2.addEventListener('click', next);
+
+    document.addEventListener('keydown', (e)=>{
+      if(!lb.classList.contains('open')) return;
+      if(e.key === 'Escape') return closeLB();
+      if(e.key === 'ArrowLeft') return prev();
+      if(e.key === 'ArrowRight') return next();
+    });
+
+    buildFlat();
+    renderLadder();
+    renderSeries();
+  </script>
+</body>
+</html>

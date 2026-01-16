@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>伺服器設定</title>
+  <link rel="stylesheet" href="./shared.css">
+
+  <style>
+    /* 這頁專用小樣式（不會影響別頁） */
+    .grid-3{
+      display:grid; gap:12px; margin-top:14px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 900px){ .grid-3{grid-template-columns:1fr;} }
+
+    .stat{
+      border-radius:16px;
+      background:rgba(255,255,255,.9);
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow: var(--shadow2);
+      padding:12px;
+      display:flex; gap:10px; align-items:flex-start;
+    }
+    .stat .ico{
+      width:40px; height:40px; border-radius:16px;
+      display:grid; place-items:center;
+      background:linear-gradient(180deg,#fff 0%, #f3f7ff 100%);
+      border:1px solid rgba(0,0,0,.08);
+      flex:0 0 auto;
+      font-size:18px;
+    }
+    .stat b{display:block; font-size:13px}
+    .stat .big{font-size:20px; font-weight:900; margin-top:4px}
+    .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px; border-radius:999px;
+      background:rgba(255,255,255,.9);
+      border:1px solid rgba(0,0,0,.08);
+      font-size:12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.85);
+    }
+
+    .section{
+      margin-top:14px;
+      padding:14px;
+      border-radius:18px;
+      background:rgba(255,255,255,.86);
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow: var(--shadow2);
+    }
+    .section h3{
+      margin:0 0 10px;
+      font-size:14px;
+      display:flex; gap:10px; align-items:center;
+    }
+    .section ul{margin:0; padding-left:18px; line-height:1.8}
+    .section li{margin:4px 0}
+    .muted{color:var(--muted); font-size:12px; line-height:1.7}
+    .hr{height:1px; background:rgba(0,0,0,.08); margin:12px 0;}
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:16px;
+      background: rgba(255,255,255,.9);
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow: var(--shadow2);
+    }
+    th, td{
+      padding:12px;
+      text-align:left;
+      font-size:13px;
+      vertical-align:top;
+      border-bottom:1px solid rgba(0,0,0,.06);
+    }
+    th{
+      background: rgba(240,246,255,.95);
+      font-weight:900;
+    }
+    tr:last-child td{border-bottom:0}
+    .mono{font-variant-numeric: tabular-nums;}
+    .table-wrap{
+      overflow:auto;
+      border-radius:16px;
+    }
+
+    .two-col{
+      display:grid; gap:12px; margin-top:12px;
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width: 980px){ .two-col{grid-template-columns:1fr;} }
+
+    .warn{
+      background: rgba(255, 240, 200, .75);
+      border:1px solid rgba(0,0,0,.08);
+      border-radius:16px;
+      padding:12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+    }
+
+    .scroll-card{
+      max-height: 420px;
+      overflow:auto;
+      border-radius:16px;
+      border:1px solid rgba(0,0,0,.08);
+      background: rgba(255,255,255,.92);
+      box-shadow: var(--shadow2);
+    }
+    .scroll-card table{border:0; box-shadow:none;}
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <h1>伺服器設定</h1>
+        <p>倍率 / 規則 / PVP / 強化 / 費用整理</p>
+      </div>
+      <a class="btn" href="./index.html">🏠 回到首頁</a>
+    </div>
+
+    <div class="card">
+      <div class="inner">
+        <div class="wood-title">🖥️ 伺服器設定總覽</div>
+        <p class="sub">把重點先看完，後面有詳細表格（PVP / 強化 / 融合書）。</p>
+
+        <!-- 倍率三張卡 -->
+        <div class="grid-3">
+          <div class="stat">
+            <div class="ico">📈</div>
+            <div>
+              <b>經驗倍數</b>
+              <div class="big mono">5 倍</div>
+              <div class="muted">角色成長更快，練等更舒服。</div>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="ico">🎁</div>
+            <div>
+              <b>掉落倍數</b>
+              <div class="big mono">5 倍</div>
+              <div class="muted">刷裝效率提升，體驗更爽快。</div>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="ico">💠</div>
+            <div>
+              <b>在線泡點</b>
+              <div class="big mono">10 分鐘 = 4 點</div>
+              <div class="muted">掛機也能累積資源。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 特色快速條 -->
+        <div class="chips">
+          <div class="chip">🪓 <b>鑑定屬性大幅提升</b>：取得機率提高、道具無失誤（鑑定看臉）</div>
+          <div class="chip">👕 <b>全系列幻化</b>：武器/防具/翅膀等皆可幻化外觀</div>
+          <div class="chip">⚙️ <b>刪除掉落/組隊限制</b>：不再受等級差距掉落懲罰與組隊限制</div>
+        </div>
+
+        <div class="hr"></div>
+
+        <!-- 新系統 -->
+        <div class="section">
+          <h3>🌟 全新獨家系統</h3>
+          <ul>
+            <li>🗡️ <b>武器刻印系統</b>：BOSS 掉落刻印石，可額外增加武器能力</li>
+            <li>🛡️ <b>防具品級系統</b>：多餘 XG 裝回收機制，洗品級，提升裝備基礎素質</li>
+            <li>🎊 <b>系統制活動</b>：魔界裂縫、大亂鬥、積分爭奪戰、雷霆戰場</li>
+            <li>🗺️ <b>最新副本地圖</b>：失落神廟、流雲群島、比佛礦場，延續希爾特</li>
+          </ul>
+        </div>
+
+        <div class="two-col">
+          <!-- 安全地圖 -->
+          <div class="section">
+            <h3>🧭 安全地圖</h3>
+            <div class="warn">
+              <div><b>地圖列表：</b>十字山 - 奇封山北部 - 史特拉谷 - 末日湖</div>
+              <div class="muted" style="margin-top:8px;">
+                安全地圖掉落為普通地圖的 <b>30%</b>，並會隨遊戲進度逐步開放更多安全地圖。
+              </div>
+            </div>
+          </div>
+
+          <!-- 野外掉落 -->
+          <div class="section">
+            <h3>🎲 野外掉落（G / DG / XG）</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:30%;">裝備</th>
+                    <th style="width:30%;">機率</th>
+                    <th>備註</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><b>G</b></td><td class="mono">0.5%</td><td class="muted">野外掉落機率</td></tr>
+                  <tr><td><b>DG</b></td><td class="mono">0.3%</td><td class="muted">野外掉落機率</td></tr>
+                  <tr><td><b>XG</b></td><td class="mono">0.1%</td><td class="muted">野外掉落機率</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 每日重置 -->
+        <div class="section">
+          <h3>⏰ 每日重置時間說明</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>項目</th>
+                  <th style="width:30%;">重置時間</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>每日副本重置時間</td><td class="mono">06:00</td></tr>
+                <tr><td>每日會員獎勵重置時間</td><td class="mono">06:00</td></tr>
+                <tr><td>每日簽到重置時間</td><td class="mono">24:00</td></tr>
+                <tr><td>每日月簽到重置時間</td><td class="mono">24:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PVP Chaos -->
+        <div class="section">
+          <h3>⚔️ PVP 邪惡 / Chaos 值設定</h3>
+          <div class="muted">以每擊殺 1 人為遞增，最大一次性擊殺數量為 <b class="mono">7</b> 人。</div>
+          <div class="hr"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:22%;">邪惡 / Chaos 值</th>
+                  <th style="width:16%;">掉落機率</th>
+                  <th>掉落部位</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">1000</td><td class="mono">10%</td><td>背包 1–3 頁 隨機</td></tr>
+                <tr><td class="mono">2000</td><td class="mono">20%</td><td>穿戴物品 + 背包 1–3 頁 隨機</td></tr>
+                <tr><td class="mono">3000</td><td class="mono">30%</td><td>穿戴物品</td></tr>
+                <tr><td class="mono">5000</td><td class="mono">40%</td><td>穿戴物品</td></tr>
+                <tr><td class="mono">10000</td><td class="mono">45%</td><td>穿戴物品</td></tr>
+                <tr><td class="mono">15000</td><td class="mono">50%</td><td>穿戴物品</td></tr>
+                <tr><td class="mono">20000</td><td class="mono">55%</td><td>穿戴物品</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 寶石強化 -->
+        <div class="section">
+          <h3>💎 寶石強化機率</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:40%;">強化區間</th>
+                  <th>成功機率</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">+3 → +4</td><td class="mono">70%</td></tr>
+                <tr><td class="mono">+4 → +5</td><td class="mono">60%</td></tr>
+                <tr><td class="mono">+5 → +6</td><td class="mono">50%</td></tr>
+                <tr><td class="mono">+6 → +7</td><td class="mono">40%</td></tr>
+                <tr><td class="mono">+7 → +8</td><td class="mono">36%</td></tr>
+                <tr><td class="mono">+8 → +9</td><td class="mono">32%</td></tr>
+                <tr><td class="mono">+9 → +10</td><td class="mono">20%</td></tr>
+                <tr><td class="mono">+10 → +11</td><td class="mono">10%</td></tr>
+                <tr><td class="mono">+11 → +12</td><td class="mono">5%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 融合書 -->
+        <div class="section">
+          <h3>📚 融合書製作費用調整</h3>
+          <div class="muted">※取消強化值手續費增益，統一價格※</div>
+          <div class="hr"></div>
+
+          <div class="scroll-card">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:48%;">項目</th>
+                  <th>製作費用（希爾幣）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>融合書(G篇) 第5卷</td><td class="mono">9,500,000</td></tr>
+                <tr><td>融合書(G篇) 第6卷</td><td class="mono">10,300,000</td></tr>
+                <tr><td>融合書(G篇) 第7卷</td><td class="mono">12,225,000</td></tr>
+                <tr><td>融合書(G篇) 第8卷</td><td class="mono">15,245,000</td></tr>
+                <tr><td>融合書(G篇) 第9卷</td><td class="mono">20,580,000</td></tr>
+                <tr><td>融合書(G篇) 第10卷</td><td class="mono">24,445,000</td></tr>
+                <tr><td>融合書(G篇) 第11卷</td><td class="mono">28,920,000</td></tr>
+                <tr><td>融合書(G篇) 第12卷</td><td class="mono">32,380,000</td></tr>
+                <tr><td>融合書(G篇) 第13卷</td><td class="mono">38,880,000</td></tr>
+                <tr><td>融合書(G篇) 第14卷</td><td class="mono">45,920,000</td></tr>
+                <tr><td>融合書(G篇) 第15卷</td><td class="mono">63,120,000</td></tr>
+                <tr><td>融合書(G篇) 第16卷</td><td class="mono">74,480,000</td></tr>
+                <tr><td>融合書(G篇) 第17卷</td><td class="mono">88,000,000</td></tr>
+                <tr><td>融合書(G篇) 第18卷</td><td class="mono">118,000,000</td></tr>
+                <tr><td>融合書(G篇) 第19卷</td><td class="mono">158,000,000</td></tr>
+                <tr><td>融合書(G篇) 第20卷</td><td class="mono">198,000,000</td></tr>
+                <tr><td><b>融合書(G篇) 特別版</b></td><td class="mono"><b>382,320,000</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="hint" style="margin-top:10px;">提示：表格可向下滑動查看全部卷數。</div>
+        </div>
+
+        <div class="footer">© 寶寶希望戀曲｜伺服器設定</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

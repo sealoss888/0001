@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>寵物稱號｜寶寶希望戀曲</title>
+  <link rel="stylesheet" href="./shared.css">
+  <style>
+    .two-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .grid-2{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:12px}
+    @media (max-width:980px){.grid-2{grid-template-columns:1fr}}
+    .note-card{border-radius:18px;background:rgba(255,255,255,.92);border:1px solid rgba(0,0,0,.08);box-shadow:var(--shadow2);padding:14px}
+    .note-card .k{display:flex;gap:10px;align-items:flex-start}
+    .ico{width:42px;height:42px;border-radius:16px;display:grid;place-items:center;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.6);flex:0 0 auto;font-size:18px}
+    .note-card b{font-size:14px}
+    .note-card ul{margin:8px 0 0;padding-left:18px}
+    .note-card li{margin:6px 0;line-height:1.6}
+
+    .tbl{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:16px;border:1px solid rgba(0,0,0,.08);box-shadow:var(--shadow2);background:#fff}
+    .tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid rgba(0,0,0,.06);text-align:left;font-size:13px}
+    .tbl th{background:rgba(0,0,0,.03)}
+    .tbl tr:last-child td{border-bottom:0}
+    .pill2{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;background:#fff;border:1px solid rgba(0,0,0,.1);box-shadow:var(--shadow2);font-size:12px}
+
+    .ladder{margin-top:12px;border-radius:18px;background:rgba(255,255,255,.92);border:1px solid rgba(0,0,0,.08);box-shadow:var(--shadow2);padding:12px}
+    .ladder-head{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
+    .ladder-note{margin:0;color:var(--muted);font-size:12px}
+    .tier-list{display:grid;gap:10px;margin-top:10px}
+    .tier{border-radius:18px;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:var(--shadow2);padding:12px;position:relative;overflow:hidden}
+    .tier::after{content:"";position:absolute;inset:auto -70px -70px auto;width:160px;height:160px;border-radius:999px;background:radial-gradient(circle at 30% 30%, rgba(200,164,93,.22), transparent 60%);pointer-events:none}
+    .tier-top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+    .tier-name{display:flex;gap:10px;align-items:center}
+    .badge{width:36px;height:36px;border-radius:14px;display:grid;place-items:center;font-weight:900;background:linear-gradient(180deg,#ffe7b2,#f2c35f);border:1px solid rgba(0,0,0,.1)}
+    .tier-name b{font-size:14px}
+    .tier-name .sub{color:var(--muted);font-size:12px;margin-top:2px}
+    .to-name{font-size:12px;color:var(--muted)}
+
+    .rolls{margin-top:10px;display:grid;gap:8px}
+    .roll{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center}
+    @media (max-width:560px){.roll{grid-template-columns:92px 1fr 62px}}
+    .roll .to{font-weight:800;font-size:12px}
+    .bar{height:10px;border-radius:999px;background:rgba(0,0,0,.06);overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+    .bar > i{display:block;height:100%;width:0%;background:linear-gradient(90deg, rgba(70,194,122,.45), rgba(200,164,93,.55));}
+    .roll .p{text-align:right;font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted)}
+
+    .stats{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+    .chip{display:inline-flex;gap:6px;align-items:center;padding:7px 10px;border-radius:999px;background:#fff;border:1px solid rgba(0,0,0,.1);box-shadow:var(--shadow2);font-size:12px}
+    .chip .k{color:var(--muted)}
+    .chip .v{font-weight:800}
+    .final{border:2px solid rgba(200,164,93,.7)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <h1>寵物稱號</h1>
+        <p>寶寶希望戀曲｜洗鍊流程、機率與附加屬性</p>
+      </div>
+      <div class="two-actions">
+        <a class="btn" href="./index.html">🏠 回到首頁</a>
+        <a class="btn" href="./pet.html">🐾 寵物介紹</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="inner">
+        <div class="wood-title">📌 系統介紹</div>
+
+        <div class="grid-2">
+          <div class="note-card">
+            <div class="k">
+              <div class="ico">🧩</div>
+              <div>
+                <b>適用寵物稱號系統</b>
+                <ul>
+                  <li>5 階段真假寵 / 6 階段真假寵 / 7 階段真假寵</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="note-card">
+            <div class="k">
+              <div class="ico">🛠️</div>
+              <div>
+                <b>洗鍊方式（流程）</b>
+                <ul>
+                  <li>到 <b>[獅子城道具店]</b> 找 <b>[NPC寵物稱號]</b> 購買 <b>[寵物洗鍊卷] 合成書</b></li>
+                  <li>使用製作後取得 <b>[寵物稱號洗鍊卷]</b></li>
+                  <li>將 <b>[寵物稱號洗鍊卷]</b> 放入寵物後，即可隨機鑲嵌一種寵物稱號</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wood-title" style="margin-top:16px;">💎 寵物稱號洗鍊道具</div>
+        <table class="tbl">
+          <thead><tr><th style="width:160px">道具</th><th>獲取方式</th></tr></thead>
+          <tbody><tr><td><b>月祈寶石</b></td><td>大富翁、釣魚積分兌換、藏寶閣潘切諾</td></tr><tr><td><b>流螢寶石</b></td><td>大富翁、釣魚積分兌換、藏寶閣潘切諾</td></tr><tr><td><b>星汐實石</b></td><td>大富翁、釣魚積分兌換、藏寶閣潘切諾</td></tr><tr><td><b>星露寶石</b></td><td>大富翁、釣魚積分兌換、藏寶閣潘切諾</td></tr><tr><td><b>星瀾寶石</b></td><td>大富翁、釣魚積分兌換、藏寶閣潘切諾</td></tr></tbody>
+        </table>
+
+        <div class="wood-title" style="margin-top:16px;">📈 稱號洗鍊機率與附加屬性</div>
+        <div class="ladder">
+          <div class="ladder-head">
+            <p class="ladder-note">已依照你提供的內容排序整理：每個階段同時顯示 <b>可洗到的稱號機率</b>＋<b>附加屬性</b>。</p>
+            <span class="pill2">🏷️ 寵物命名：以該稱號名稱命名</span>
+          </div>
+          <div class="tier-list" id="tiers"></div>
+        </div>
+
+        <div class="footer">© 寶寶希望戀曲｜寵物稱號</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const TIERS = [{"from": "無稱號", "name_to": "月祈", "rolls": [{"to": "月祈級", "p": 90}, {"to": "流螢級", "p": 7}, {"to": "星汐級", "p": 1}, {"to": "星露級", "p": 1}, {"to": "星瀾級", "p": 1}], "stats": {"攻撃力": 35, "魔法力": 35, "防禦力": 20, "命中率": 10, "迴避率": 10, "必殺": 10, "HP/AP": 800}}, {"from": "月祈級", "name_to": "流螢", "rolls": [{"to": "月祈級", "p": 40}, {"to": "流螢級", "p": 60}], "stats": {"攻撃力": 85, "魔法力": 85, "防禦力": 70, "命中率": 15, "迴避率": 15, "必殺": 15, "移動速度": 5, "HP/AP": 2800}}, {"from": "流螢級", "name_to": "星汐", "rolls": [{"to": "流螢級", "p": 50}, {"to": "星汐級", "p": 50}], "stats": {"攻撃力": 135, "魔法力": 135, "防禦力": 120, "命中率": 20, "迴避率": 20, "必殺": 20, "移動速度": 8, "HP/AP": 4800}}, {"from": "星汐級", "name_to": "星汐", "rolls": [{"to": "星汐級", "p": 60}, {"to": "星露級", "p": 40}], "stats": {"攻撃力": 135, "魔法力": 135, "防禦力": 120, "命中率": 20, "迴避率": 20, "必殺": 20, "移動速度": 8, "HP/AP": 4800}}, {"from": "星露級", "name_to": "星露", "rolls": [{"to": "星露級", "p": 70}, {"to": "星瀾級", "p": 30}], "stats": {"攻撃力": 185, "魔法力": 185, "防禦力": 170, "命中率": 25, "迴避率": 25, "必殺": 25, "移動速度": 12, "增加傷害": "1%", "HP/AP": 6800}}, {"from": "星瀾級", "name_to": "星瀾", "rolls": [{"to": "星瀾級", "p": 80}, {"to": "真·月祈級", "p": 30}], "stats": {"攻撃力": 235, "魔法力": 235, "防禦力": 220, "命中率": 30, "迴避率": 30, "必殺": 30, "移動速度": 15, "增加傷害": "3%", "HP/AP": 8800}}, {"from": "真·月祈級", "name_to": "真·月祈級", "rolls": [{"to": "真·月祈級", "p": 50}, {"to": "真·流螢級", "p": 50}], "stats": {"攻撃力": 335, "魔法力": 335, "防禦力": 320, "命中率": 35, "迴避率": 35, "必殺": 35, "移動速度": 20, "增加傷害": "4%", "HP/AP": 18800}}, {"from": "真·流螢級", "name_to": "真·流螢", "rolls": [{"to": "真·流螢級", "p": 60}, {"to": "真·星汐級", "p": 40}], "stats": {"攻撃力": 435, "魔法力": 435, "防禦力": 420, "命中率": 40, "迴避率": 40, "必殺": 40, "移動速度": 25, "增加傷害": "5%", "HP/AP": 28800}}, {"from": "真·星汐級", "name_to": "真·星汐", "rolls": [{"to": "真·星汐級", "p": 70}, {"to": "真·星露級", "p": 30}], "stats": {"攻撃力": 535, "魔法力": 535, "防禦力": 520, "命中率": 45, "迴避率": 45, "必殺": 45, "移動速度": 30, "增加傷害": "6%", "HP/AP": 38800}}, {"from": "真·星露級", "name_to": "真·星露", "rolls": [{"to": "真·星露級", "p": 80}, {"to": "真·星瀾級", "p": 20}], "stats": {"攻撃力": 635, "魔法力": 635, "防禦力": 620, "命中率": 50, "迴避率": 50, "必殺": 50, "移動速度": 35, "增加傷害": "7%", "HP/AP": 48800}}, {"from": "真·星瀾級", "name_to": "真·星瀾", "rolls": [], "stats": {"攻撃力": 735, "魔法力": 735, "防禦力": 720, "命中率": 55, "迴避率": 55, "必殺": 55, "移動速度": 40, "增加傷害": "8%", "HP/AP": 58800}, "final": true}];
+
+  function statChips(stats){
+    const order = ["攻撃力","魔法力","防禦力","命中率","迴避率","必殺","移動速度","增加傷害","HP/AP"];
+    const keys = [...order.filter(k=>stats[k]!==undefined), ...Object.keys(stats).filter(k=>!order.includes(k))];
+    return keys.map(k=>{
+      const v = stats[k];
+      const vv = (typeof v === "number") ? `+${v}` : `${v}`;
+      return `<span class="chip"><span class="k">${k}</span><span class="v">${vv}</span></span>`;
+    }).join('');
+  }
+
+  function rollBars(rolls){
+    if(!rolls || !rolls.length) return `<div class="rolls"><div class="sub">最頂級稱號（無後續洗鍊機率）</div></div>`;
+    return `<div class="rolls">` + rolls.map(r=>`
+      <div class="roll">
+        <div class="to">${r.to}</div>
+        <div class="bar"><i style="width:${Math.max(0, Math.min(100, r.p))}%"></i></div>
+        <div class="p">${r.p}%</div>
+      </div>
+    `).join('') + `</div>`;
+  }
+
+  const mount = document.getElementById('tiers');
+  mount.innerHTML = TIERS.map((t, idx) => {
+    const cls = t.final ? "tier final" : "tier";
+    const badge = String(idx+1).padStart(2,'0');
+    const title = (t.from === "無稱號") ? `無稱號 →（洗鍊）` : `${t.from} →（再洗鍊）`;
+    const nameRule = t.name_to ? `寵物以「${t.name_to}」命名` : "";
+    return `
+      <div class="${cls}">
+        <div class="tier-top">
+          <div class="tier-name">
+            <div class="badge">${badge}</div>
+            <div>
+              <b>${title}${t.final ? "｜最頂級" : ""}</b>
+              <div class="sub">${nameRule}</div>
+            </div>
+          </div>
+          <div class="to-name">※附加屬性※</div>
+        </div>
+
+        ${rollBars(t.rolls)}
+
+        <div class="stats">
+          ${statChips(t.stats)}
+        </div>
+      </div>
+    `;
+  }).join('');
+</script>
+</body>
+</html>

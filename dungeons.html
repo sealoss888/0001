@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>副本介紹</title>
+  <link rel="stylesheet" href="./shared.css">
+  <style>
+    .dungeon-grid{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: repeat(auto-fill,minmax(260px,1fr));
+      gap:14px;
+    }
+    .dungeon{
+      border-radius:16px;
+      background:rgba(255,255,255,.9);
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow: var(--shadow2);
+      padding:12px;
+    }
+    .badge{
+      display:inline-block;
+      padding:4px 10px;
+      font-size:12px;
+      border-radius:999px;
+      background:#f2f2f2;
+      margin-bottom:6px;
+    }
+    .mono{font-variant-numeric: tabular-nums;}
+    .entry-shot{
+      width:100%;
+      height:auto;
+      display:block;
+      margin-top:10px;
+      border-radius:14px;
+      border:1px solid rgba(0,0,0,.10);
+      box-shadow: var(--shadow2);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <h1>副本介紹</h1>
+        <p>條件與主要掉落</p>
+      </div>
+      <a class="btn" href="./index.html">🏠 回到首頁</a>
+    </div>
+
+    <div class="card">
+      <div class="inner">
+        <div class="wood-title">🧭 遊戲副本介紹</div>
+
+        <div class="pill" style="margin-top:10px;">
+          ⏰ 副本重置時間：<b class="mono">每日 06:00</b>
+        </div>
+
+        <div class="pill" style="margin-top:10px;">
+          🗺️ 副本進入方式：<b>獅子城</b> → <b>副本管理員</b>
+        </div>
+
+        <div class="dungeon" style="margin-top:14px;">
+          <div class="badge">📸 入口示意</div>
+          <div class="sub">在獅子城找到「副本管理員」，對話即可進入副本。</div>
+          <img class="entry-shot" src="./dungeon_entry.png" alt="副本進入方式：獅子城 副本管理員（示意圖）">
+        </div>
+
+        <div class="dungeon-grid">
+          <div class="dungeon">
+            <div class="badge">🌤️ 副本</div>
+            <b>神域（簡單）</b>
+            <div class="sub">Lv.150｜聲望 20,000｜每日 1 次</div>
+            <div class="sub"><b>主要掉落：</b>坦柏特／炙卡爾系列裝備、札德奇爾／薩奇爾系列武器</div>
+          </div>
+
+          <div class="dungeon">
+            <div class="badge">🔥 副本</div>
+            <b>神域（困難）</b>
+            <div class="sub">Lv.180｜聲望 50,000｜每日 1 次</div>
+            <div class="sub"><b>主要掉落：</b>坦柏特／炙卡爾</div>
+          </div>
+
+          <div class="dungeon">
+            <div class="badge">🏰 副本</div>
+            <b>賢者之塔</b>
+            <div class="sub">Lv.150｜聲望 200,000｜每日 1 次</div>
+            <div class="sub"><b>主要掉落：</b>坦柏特／炙卡爾系列裝備、札德奇爾／薩奇爾系列武器</div>
+          </div>
+
+          <div class="dungeon">
+            <div class="badge">🕳️ 副本</div>
+            <b>廢棄下水道</b>
+            <div class="sub">Lv.252｜聲望 500,000｜每日 1 次</div>
+            <div class="sub"><b>主要掉落：</b>拉格艾爾系列武器／裝備</div>
+          </div>
+
+          <div class="dungeon">
+            <div class="badge">🧩 副本</div>
+            <b>艾希頓迷宮</b>
+            <div class="sub">Lv.272｜聲望 2,000,000｜每日 1 次</div>
+            <div class="sub"><b>主要掉落：</b>艾希頓系列武器／裝備</div>
+          </div>
+
+          <div class="dungeon">
+            <div class="badge">🧙 副本</div>
+            <b>賢者 Anthor</b>
+            <div class="sub">Lv.285｜聲望 5,000,000｜每日 1 次</div>
+            <div class="sub"><b>主要掉落：</b>純白／渾沌系列武器／裝備</div>
+          </div>
+
+          <div class="dungeon">
+            <div class="badge">👑 副本</div>
+            <b>權力大殿</b>
+            <div class="sub">Lv.301｜聲望 20,000,000｜每日 1 次</div>
+            <div class="sub"><b>主要掉落：</b>真・拉麥爾系列武器／裝備</div>
+          </div>
+
+          <div class="dungeon">
+            <div class="badge">🧨 副本</div>
+            <b>博馬火藥庫</b>
+            <div class="sub">Lv.311｜聲望 50,000,000｜每日 1 次</div>
+            <div class="sub"><b>主要掉落：</b>龍之獄炎系列武器／裝備</div>
+          </div>
+        </div>
+
+        <div class="footer">© 寶寶希望戀曲｜副本介紹</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
